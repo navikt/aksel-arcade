@@ -61,34 +61,36 @@ Dynamic CSP based on environment (development vs production):
 **Development CSP** (localhost):
 ```
 default-src 'none'; 
-script-src 'unsafe-inline' 'self' blob: http://localhost:* https://localhost:*;
-style-src 'unsafe-inline' http://localhost:* https://localhost:* https://cdn.nav.no; 
-font-src https://cdn.nav.no data:; 
-connect-src http://localhost:* https://localhost:* ws://localhost:* wss://localhost:*; 
-img-src data: https:;
+script-src 'unsafe-inline' 'self' blob: http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:*;
+style-src 'unsafe-inline' 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* https://cdn.nav.no; 
+font-src 'self' https://cdn.nav.no data:; 
+connect-src 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*; 
+img-src data:;
+form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none';
 ```
 
 **Production CSP**:
 ```
 default-src 'none'; 
 script-src 'unsafe-inline' 'self' blob:;
-style-src 'unsafe-inline' https://cdn.nav.no; 
+style-src 'unsafe-inline' 'self' https://cdn.nav.no; 
 font-src https://cdn.nav.no data:; 
-connect-src 'self';
-img-src data: https:;
+connect-src 'none';
+img-src data:;
+form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none';
 ```
 
 **CSP Directives Explained**:
 - `default-src 'none'`: Block all resources by default (whitelist approach)
 - `script-src blob:`: Allows user code to run as an isolated blob-backed ES module inside the sandbox iframe
 - `script-src 'unsafe-inline'`: Allows inline scripts (for sandbox runtime)
-- `connect-src`: In production, only allows same-origin requests for bundled assets
-  - ❌ **Blocks** external API calls, preventing data exfiltration
-- `img-src data: https:`: Allows data URIs and HTTPS images only
+- `connect-src 'none'`: Blocks all `fetch()`, `XMLHttpRequest`, `WebSocket`, and `sendBeacon` requests in production (including same-origin requests)
+  - ❌ **Blocks** all network calls, preventing data exfiltration
+- `img-src data:`: Allows inline data URI images only and blocks outbound HTTPS image requests
 - `font-src https://cdn.nav.no data:`: Restricts fonts to Aksel CDN only
 
 **Security Benefit**:
-- User code **cannot make network requests** in production (no `fetch()` or `XMLHttpRequest` to external domains)
+- User code **cannot make network requests** in production (no `fetch()`, `XMLHttpRequest`, `WebSocket`, or `sendBeacon()` requests)
 - Prevents data exfiltration to attacker-controlled servers
 - Mitigates supply chain attacks by restricting resource loading
 

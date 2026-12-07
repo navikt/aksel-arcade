@@ -46,6 +46,19 @@ describe('sandbox security boundaries', () => {
     expect(sandboxHtml).toContain("window.location.protocol === 'file:' && event.origin === 'null'")
   })
 
+  it('blocks network connections and external image requests in the production sandbox CSP', () => {
+    const sandboxHtml = readProjectFile('public/sandbox.html')
+    const prodCspMatch = sandboxHtml.match(/const prodCSP = "([^"]+)"/)
+
+    expect(prodCspMatch).not.toBeNull()
+    const prodCsp = prodCspMatch![1]
+
+    expect(prodCsp).toContain("connect-src 'none';")
+    expect(prodCsp).not.toContain("connect-src 'self'")
+    expect(prodCsp).toContain('img-src data:;')
+    expect(prodCsp).not.toMatch(/img-src[^;]*https?:/)
+  })
+
   it('blocks browser navigation in sandbox before raw links or forms can unload the iframe', () => {
     const sandboxHtml = readProjectFile('public/sandbox.html')
 
