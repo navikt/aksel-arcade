@@ -10,11 +10,11 @@
     const isDev = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port === '5173'
     
     // Development CSP: Allow localhost resources for the pre-bundled sandbox runtime.
-    const devCSP = "default-src 'none'; script-src 'unsafe-inline' 'self' blob: http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:*; style-src 'unsafe-inline' 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* https://cdn.nav.no; font-src 'self' https://cdn.nav.no data:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*; img-src data: https:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none';"
+    const devCSP = "default-src 'none'; script-src 'unsafe-inline' 'self' blob: http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:*; style-src 'unsafe-inline' 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* https://cdn.nav.no; font-src 'self' https://cdn.nav.no data:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none';"
     
     // Production CSP: strict, with user code limited to blob-backed modules.
     // Allow 'self' for the pre-bundled sandbox runtime and blob: for isolated user modules.
-    const prodCSP = "default-src 'none'; script-src 'unsafe-inline' 'self' blob:; style-src 'unsafe-inline' 'self' https://cdn.nav.no; font-src https://cdn.nav.no data:; connect-src 'self'; img-src data: https:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none';"
+    const prodCSP = "default-src 'none'; script-src 'unsafe-inline' 'self' blob:; style-src 'unsafe-inline' 'self' https://cdn.nav.no; font-src https://cdn.nav.no data:; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none';"
     
     // Apply appropriate CSP
     const meta = document.createElement('meta')
